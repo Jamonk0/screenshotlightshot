@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Jumpscare Jeff the Killer</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    #jumpscare {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transition: opacity 0.1s ease-in;
+      z-index: 999;
+    }
+    #jumpscare img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+  <h1 style="color: white; font-family: sans-serif;">Haz clic para comenzar</h1>
+
+  <div id="jumpscare">
+    <img src="https://i.ibb.co/9bv9Gyd/jeff.png" alt="Jeff the Killer">
+  </div>
+
+  <audio id="scream" src="https://www.myinstants.com/media/sounds/movie_1.mp3"></audio>
+
+  <script>
+    document.body.addEventListener("click", () => {
+      setTimeout(() => {
+        const scare = document.getElementById("jumpscare");
+        const scream = document.getElementById("scream");
+        scare.style.opacity = "1";
+        scream.play();
+        setTimeout(() => {
+          scare.style.opacity = "0";
+        }, 2000); // el jumpscare dura 2 segundos
+      }, 2000); // aparece 2 segundos después del clic
+    }, { once: true });
+  </script>
+</body>
+</html>
